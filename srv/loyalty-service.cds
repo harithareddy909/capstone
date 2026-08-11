@@ -4,7 +4,19 @@ using loyalty as db from '../db/schema';
 service LoyaltyService {
 
     entity Customers
-        as projection on db.Customers;
+        as projection on db.Customers
+        actions {
+
+            action recordPurchase(
+                channel : String,
+                amount  : Decimal(10,2)
+            ) returns Transactions;
+
+            action redeemPoints(
+                pointsUsed : Integer,
+                remarks    : String
+            ) returns Redemptions;
+        };
 
     @readonly
     entity Transactions
@@ -16,16 +28,4 @@ service LoyaltyService {
 
     entity RewardPolicies
         as projection on db.RewardPolicies;
-
-    action recordPurchase(
-        customerID : UUID,
-        channel    : String,
-        amount     : Decimal(10,2)
-    ) returns Transactions;
-
-    action redeemPoints(
-        customerID : UUID,
-        pointsUsed : Integer,
-        remarks    : String
-    ) returns Redemptions;
 }

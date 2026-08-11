@@ -1,22 +1,46 @@
 using LoyaltyService from '../../srv/loyalty-service';
 
+
 // ============================================================
-// CUSTOMER OBJECT PAGE
+// CUSTOMER
 // ============================================================
 
 annotate LoyaltyService.Customers with @(
     UI.HeaderInfo : {
-        TypeName       : 'Customer',
+        TypeName : 'Customer',
         TypeNamePlural : 'Customers',
+
         Title : {
             $Type : 'UI.DataField',
             Value : name
         },
+
         Description : {
             $Type : 'UI.DataField',
             Value : email
         }
     },
+
+    // --------------------------------------------------------
+    // ACTION BUTTONS
+    // --------------------------------------------------------
+
+    UI.Identification : [
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'LoyaltyService.recordPurchase',
+            Label : 'Record Purchase'
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'LoyaltyService.redeemPoints',
+            Label : 'Redeem Points'
+        }
+    ],
+
+    // --------------------------------------------------------
+    // CUSTOMER LIST
+    // --------------------------------------------------------
 
     UI.LineItem : [
         {
@@ -47,8 +71,13 @@ annotate LoyaltyService.Customers with @(
         tier
     ],
 
+    // --------------------------------------------------------
+    // CUSTOMER INFORMATION
+    // --------------------------------------------------------
+
     UI.FieldGroup #CustomerInformation : {
         $Type : 'UI.FieldGroupType',
+
         Data : [
             {
                 $Type : 'UI.DataField',
@@ -73,6 +102,10 @@ annotate LoyaltyService.Customers with @(
         ]
     },
 
+    // --------------------------------------------------------
+    // CUSTOMER OBJECT PAGE FACETS
+    // --------------------------------------------------------
+
     UI.Facets : [
         {
             $Type : 'UI.ReferenceFacet',
@@ -80,12 +113,14 @@ annotate LoyaltyService.Customers with @(
             Label : 'Customer Information',
             Target : '@UI.FieldGroup#CustomerInformation'
         },
+
         {
             $Type : 'UI.ReferenceFacet',
             ID : 'TransactionHistoryFacet',
             Label : 'Transaction History',
             Target : 'transactions/@UI.LineItem'
         },
+
         {
             $Type : 'UI.ReferenceFacet',
             ID : 'RedemptionHistoryFacet',
@@ -104,10 +139,12 @@ annotate LoyaltyService.Transactions with @(
     UI.HeaderInfo : {
         TypeName : 'Transaction',
         TypeNamePlural : 'Transactions',
+
         Title : {
             $Type : 'UI.DataField',
             Value : channel
         },
+
         Description : {
             $Type : 'UI.DataField',
             Value : txnDate
@@ -120,16 +157,19 @@ annotate LoyaltyService.Transactions with @(
             Label : 'Channel',
             Value : channel
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Amount',
             Value : amount
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Transaction Date',
             Value : txnDate
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Points Earned',
@@ -144,22 +184,26 @@ annotate LoyaltyService.Transactions with @(
 
     UI.FieldGroup #TransactionInformation : {
         $Type : 'UI.FieldGroupType',
+
         Data : [
             {
                 $Type : 'UI.DataField',
                 Label : 'Channel',
                 Value : channel
             },
+
             {
                 $Type : 'UI.DataField',
                 Label : 'Amount',
                 Value : amount
             },
+
             {
                 $Type : 'UI.DataField',
                 Label : 'Transaction Date',
                 Value : txnDate
             },
+
             {
                 $Type : 'UI.DataField',
                 Label : 'Points Earned',
@@ -187,10 +231,12 @@ annotate LoyaltyService.Redemptions with @(
     UI.HeaderInfo : {
         TypeName : 'Redemption',
         TypeNamePlural : 'Redemptions',
+
         Title : {
             $Type : 'UI.DataField',
             Value : pointsUsed
         },
+
         Description : {
             $Type : 'UI.DataField',
             Value : remarks
@@ -203,11 +249,13 @@ annotate LoyaltyService.Redemptions with @(
             Label : 'Points Used',
             Value : pointsUsed
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Redemption Date',
             Value : redeemDate
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Remarks',
@@ -217,6 +265,39 @@ annotate LoyaltyService.Redemptions with @(
 
     UI.SelectionFields : [
         redeemDate
+    ],
+
+    UI.FieldGroup #RedemptionInformation : {
+        $Type : 'UI.FieldGroupType',
+
+        Data : [
+            {
+                $Type : 'UI.DataField',
+                Label : 'Points Used',
+                Value : pointsUsed
+            },
+
+            {
+                $Type : 'UI.DataField',
+                Label : 'Redemption Date',
+                Value : redeemDate
+            },
+
+            {
+                $Type : 'UI.DataField',
+                Label : 'Remarks',
+                Value : remarks
+            }
+        ]
+    },
+
+    UI.Facets : [
+        {
+            $Type : 'UI.ReferenceFacet',
+            ID : 'RedemptionInformationFacet',
+            Label : 'Redemption Information',
+            Target : '@UI.FieldGroup#RedemptionInformation'
+        }
     ]
 );
 
@@ -229,6 +310,7 @@ annotate LoyaltyService.RewardPolicies with @(
     UI.HeaderInfo : {
         TypeName : 'Reward Policy',
         TypeNamePlural : 'Reward Policies',
+
         Title : {
             $Type : 'UI.DataField',
             Value : name
@@ -241,21 +323,25 @@ annotate LoyaltyService.RewardPolicies with @(
             Label : 'Policy Name',
             Value : name
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Channel',
             Value : channel
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Rupee per Point',
             Value : rupeePerPoint
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Points per Rupee',
             Value : pointsPerRupee
         },
+
         {
             $Type : 'UI.DataField',
             Label : 'Active',

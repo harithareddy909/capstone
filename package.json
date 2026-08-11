@@ -2,10 +2,14 @@
   "name": "capstone",
   "version": "1.0.0",
   "dependencies": {
-    "@sap/cds": "^9"
+    "@sap/cds": "^9",
+    "@sap/ux-ui5-tooling": "^1.30.0",
+    "@sap/xssec": "^4",
+    "@ui5/cli": "^4.0.61"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9",
     "cds-plugin-ui5": "^0.17.0"
   },
   "scripts": {
@@ -18,5 +22,12 @@
   ],
   "sapux": [
     "app/capstone1"
-  ]
+  ],
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "dummy"
+      }
+    }
+  }
 }
